@@ -1,0 +1,40 @@
+{
+  "_comment": "Copy this file to profile.json and fill in your own details. profile.json is git-ignored.",
+
+  "gpa": 85,
+  "semestersLeft": 3,
+
+  "_skills_comment": "Regex patterns of skills from your CV. More matches in a job description = higher score.",
+  "skills": ["Python", "Java", "C\\+\\+", "SQL", "Git", "Linux", "REST", "React", "OOP", "data structures", "algorithms"],
+  "missingSkills": ["Verilog", "SystemVerilog", "UVM", "Kubernetes"],
+  "learnSkills": ["Docker", "AWS", "CI/CD", "TypeScript", "Selenium", "Pytest"],
+
+  "_projects_comment": "Your projects and the keywords that should make the tool suggest highlighting them.",
+  "projects": [
+    { "name": "MyBackendProject", "keywords": ["Python", "REST", "API", "SQL", "databases?"] },
+    { "name": "MyWebApp",         "keywords": ["React", "JavaScript", "web", "full[- ]?stack"] }
+  ],
+
+  "_tips_comment": "topicTips: what to mention per job topic (topic names must match the Topics list in job-hunter.ps1). experienceTips: shown when a job description matches rx.",
+  "topicTips": {
+    "QA / אוטומציה": "Python/Bash scripting",
+    "דאטה / AI / אלגוריתמיקה": "Algorithms and data structures coursework"
+  },
+  "experienceTips": [
+    { "rx": "\\b(teach\\w*|tutor\\w*|mentor\\w*)\\b", "tip": "Teaching experience shows communication skills" }
+  ],
+  "followUpMessage": "Hi [name], I recently applied to the [position] role and wanted to say I'm very interested. I'd be glad to share more about my projects. Thanks!",
+
+  "farLocations": ["haifa", "jerusalem", "be.?er[- ]?sheva", "חיפה", "ירושלים", "באר שבע"],
+  "dislikes": [
+    { "pattern": "\\bNOC\\b", "penalty": -2, "reason": "NOC role - marked as not interesting before" }
+  ],
+  "veryCompetitive": ["Google", "Microsoft", "Amazon / AWS", "NVIDIA"],
+
+  "_schedule_comment": "Instant email for new jobs scoring alertScore+; daily digest at digestHour; weekly reminder on weeklyDay; follow-up reminder followUpDays after 'applied'.",
+  "alertScore": 8,
+  "digestHour": 10,
+  "weeklyDay": "Sunday",
+  "reminderMinScore": 6,
+  "followUpDays": 12
+}

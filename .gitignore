@@ -1,0 +1,25 @@
+# ---- Personal data: never commit ----
+# encrypted Gmail app password
+mail-config.xml
+# your CV details, GPA and preferences (profile.example.json is the template)
+profile.json
+# which jobs were already sent, and last digest / weekly dates
+seen.json
+state.json
+# your application statuses and notes
+tracker.csv
+tracker-preview.csv
+# run history and full output of the last run
+runs.log
+run.log
+last-run.txt
+# generated emails (contain your scores and tips)
+last-report.html
+last-alert.html
+last-weekly.html
+
+# ---- Editor / OS ----
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

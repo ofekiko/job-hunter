@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Tracker · מעקב משרות</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #fff; --text: #111827; --muted: #6b7280; --line: #e5e7eb; --accent: #1d4ed8; --chip: #eef2ff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f1115; --card: #171a21; --text: #e5e7eb; --muted: #9ca3af; --line: #2a2f3a; --accent: #7aa2ff; --chip: #1e2433; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--text); }
+  header { padding: 20px 24px 8px; }
+  h1 { margin: 0 0 4px; font-size: 22px; }
+  .sub { color: var(--muted); font-size: 13px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+  .stat { background: var(--chip); border-radius: 999px; padding: 4px 12px; font-size: 13px; cursor: pointer; border: 1px solid transparent; }
+  .stat.on { border-color: var(--accent); }
+  .stat b { margin-inline-start: 4px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 8px 24px 12px; }
+  .controls input[type=search], .controls select { padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); font: inherit; font-size: 14px; }
+  .controls input[type=search] { width: 260px; }
+  .controls label { font-size: 14px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+  main { padding: 0 24px 40px; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  th { text-align: right; font-size: 12px; color: var(--muted); font-weight: 600; padding: 10px; border-bottom: 2px solid var(--line); position: sticky; top: 0; background: var(--card); }
+  td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 14px; }
+  tr.closed td { opacity: .5; }
+  .score { display: inline-block; min-width: 28px; text-align: center; color: #fff; border-radius: 6px; padding: 3px 4px; font-weight: 700; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .pos { direction: auto; unicode-bidi: plaintext; text-align: start; font-weight: 600; }
+  .tip { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  .small { color: var(--muted); font-size: 12.5px; unicode-bidi: plaintext; }
+  select.status { padding: 5px 6px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit; font-size: 13px; }
+  select.status.set { border-color: var(--accent); font-weight: 600; }
+  input.notes { width: 100%; min-width: 140px; padding: 5px 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit; font-size: 13px; }
+  .empty { text-align: center; color: var(--muted); padding: 40px; }
+  #toast { position: fixed; bottom: 18px; left: 18px; background: #16a34a; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 14px; opacity: 0; transition: opacity .2s; }
+  #toast.err { background: #dc2626; }
+  #toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<header>
+  <h1>📋 מעקב משרות</h1>
+  <div class="sub">כל שינוי נשמר אוטומטית. משרה שסימנת לה סטטוס לא תופיע בתזכורת השבועית. סגירת הלשונית סוגרת את התוכנה.</div>
+  <div class="stats" id="stats"></div>
+</header>
+<div class="controls">
+  <input type="search" id="q" placeholder="חיפוש חברה / משרה / נושא…">
+  <select id="minScore">
+    <option value="0">כל הציונים</option>
+    <option value="5">ציון 5+</option>
+    <option value="6">ציון 6+</option>
+    <option value="7">ציון 7+</option>
+    <option value="8">ציון 8+</option>
+  </select>
+  <label><input type="checkbox" id="openOnly" checked> רק משרות פתוחות</label>
+</div>
+<main>
+  <table>
+    <thead><tr><th>ציון</th><th>חברה</th><th>משרה</th><th>נושא</th><th>מיקום</th><th>נמצאה</th><th>סטטוס</th><th>הערות</th></tr></thead>
+    <tbody id="rows"><tr><td colspan="8" class="empty">טוען…</td></tr></tbody>
+  </table>
+</main>
+<div id="toast"></div>
+
+<script>
+const STATUSES = ['', 'הגשתי', 'ראיון', 'קיבלתי הצעה', 'נדחיתי', 'לא מעניין'];
+let jobs = [];
+let statusFilter = null;   // null = הכול, '' = לא טופלו, אחרת סטטוס מסוים
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const color = (s) => s >= 8 ? '#15803d' : s >= 6 ? '#65a30d' : s >= 4 ? '#ca8a04' : '#9ca3af';
+
+function toast(msg, err) {
+  const t = $('toast'); t.textContent = msg; t.className = 'show' + (err ? ' err' : '');
+  clearTimeout(t._h); t._h = setTimeout(() => t.className = '', 1500);
+}
+
+async function load() {
+  const r = await fetch('/api/jobs');
+  jobs = await r.json();
+  render();
+}
+
+function render() {
+  const q = $('q').value.trim().toLowerCase();
+  const min = +$('minScore').value;
+  const openOnly = $('openOnly').checked;
+
+  // סטטיסטיקה
+  const pool = jobs.filter(j => !openOnly || j.Open === 'yes');
+  const counts = {};
+  pool.forEach(j => { const s = (j.Status || '').trim(); counts[s] = (counts[s] || 0) + 1; });
+  const chips = [[null, 'הכול', pool.length], ['', 'עוד לא טופלו', counts[''] || 0]]
+    .concat(STATUSES.filter(s => s && counts[s]).map(s => [s, s, counts[s]]))
+    .concat(Object.keys(counts).filter(s => s && !STATUSES.includes(s)).map(s => [s, s, counts[s]]));
+  $('stats').innerHTML = chips.map(([v, label, n]) =>
+    `<span class="stat ${v === statusFilter ? 'on' : ''}" data-v="${v === null ? '__all' : esc(v)}">${esc(label)}<b>${n}</b></span>`).join('');
+
+  const list = pool
+    .filter(j => (+j.Score || 0) >= min)
+    .filter(j => statusFilter === null || (j.Status || '').trim() === statusFilter)
+    .filter(j => !q || [j.Company, j.Position, j.Topic, j.Location, j.Notes].join(' ').toLowerCase().includes(q))
+    .sort((a, b) => (b.Open === 'yes') - (a.Open === 'yes') || (+b.Score) - (+a.Score));
+
+  if (!list.length) { $('rows').innerHTML = `<tr><td colspan="8" class="empty">אין משרות שמתאימות לסינון</td></tr>`; return; }
+
+  $('rows').innerHTML = list.map(j => {
+    const i = jobs.indexOf(j);
+    const st = (j.Status || '').trim();
+    const opts = (STATUSES.includes(st) ? STATUSES : STATUSES.concat(st))
+      .map(s => `<option value="${esc(s)}" ${s === st ? 'selected' : ''}>${s ? esc(s) : '—'}</option>`).join('');
+    return `<tr class="${j.Open === 'yes' ? '' : 'closed'}">
+      <td><span class="score" style="background:${color(+j.Score)}">${esc(j.Score)}</span></td>
+      <td class="small" style="color:var(--text);font-weight:600">${esc(j.Company)}</td>
+      <td><a class="pos" href="${esc(j.Url)}" target="_blank" rel="noopener">${esc(j.Position)}</a>
+          ${j.Open === 'yes' ? '' : ' <span class="small">(נסגרה)</span>'}
+          ${j.Why ? `<div class="tip">📊 למה הציון: ${esc(j.Why)}</div>` : ''}
+          ${j.Tip ? `<div class="tip">💡 ${esc(j.Tip)}</div>` : ''}</td>
+      <td class="small">${esc(j.Topic)}</td>
+      <td class="small">${esc(j.Location)}</td>
+      <td class="small">${esc(j.FirstSeen)}</td>
+      <td><select class="status ${st ? 'set' : ''}" data-i="${i}">${opts}</select>
+          ${st && j.StatusDate ? `<div class="small" style="margin-top:3px">מאז ${esc(j.StatusDate)}</div>` : ''}</td>
+      <td><input class="notes" data-i="${i}" value="${esc(j.Notes)}" placeholder="למשל: הגשתי דרך חבר"></td>
+    </tr>`;
+  }).join('');
+}
+
+async function save(i) {
+  const j = jobs[i];
+  try {
+    const r = await fetch('/api/update', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: j.Url, status: j.Status || '', notes: j.Notes || '' }) });
+    if (!r.ok) throw new Error(await r.text());
+    toast('נשמר ✓');
+  } catch (e) { toast('השמירה נכשלה - האם החלון של התוכנה נסגר?', true); }
+}
+
+$('rows').addEventListener('change', e => {
+  const i = e.target.dataset.i; if (i === undefined) return;
+  if (e.target.classList.contains('status')) {
+    jobs[i].Status = e.target.value;
+    jobs[i].StatusDate = e.target.value ? new Date().toISOString().slice(0, 10) : '';
+    save(i); render();
+  }
+  if (e.target.classList.contains('notes'))  { jobs[i].Notes = e.target.value; save(i); }
+});
+$('stats').addEventListener('click', e => {
+  const c = e.target.closest('.stat'); if (!c) return;
+  const v = c.dataset.v === '__all' ? null : c.dataset.v;
+  statusFilter = statusFilter === v ? null : v;
+  render();
+});
+['q', 'minScore', 'openOnly'].forEach(id => $(id).addEventListener('input', render));
+setInterval(() => fetch('/api/ping').catch(() => {}), 15000);   // מודיע לתוכנה שהלשונית עדיין פתוחה
+
+load().catch(() => { $('rows').innerHTML = `<tr><td colspan="8" class="empty">לא הצלחתי לטעון את הנתונים</td></tr>`; });
+</script>
+</body>
+</html>
