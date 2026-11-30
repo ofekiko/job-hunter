@@ -60,6 +60,12 @@
     { "name": "Optimove",            "type": "greenhouse", "board": "optimove" },
     { "name": "Augury",              "type": "greenhouse", "board": "augury" },
 
+    { "name": "Playtika (gaming)",   "type": "greenhouse", "board": "playtikaltd" },
+    { "name": "Tripledot (gaming)",  "type": "greenhouse", "board": "tripledotstudios" },
+    { "name": "Scopely (gaming)",    "type": "greenhouse", "board": "scopely" },
+    { "name": "Moon Active (gaming)","type": "ashby",      "board": "moonactive" },
+    { "name": "Overwolf (gaming)",   "type": "comeet",     "slug": "overwolf", "uid": "B1.001" },
+
     { "name": "Bar-Ilan University", "type": "topmatch", "slug": "biu", "guid": "D8D6FFC7-31E2-46C1-94B4-985C99B9A913" },
     { "name": "Drushim",             "type": "drushim",
       "keywords": ["סטודנט", "משרת סטודנט", "סטודנט תוכנה", "סטודנט פיתוח", "סטודנט מדעי המחשב", "סטודנט QA", "סטודנט אוטומציה",
@@ -70,6 +76,7 @@
   "_manual_comment": "חברות שאין להן ממשק ציבורי שאפשר לקרוא אוטומטית. הן יופיעו במייל כקישורים לבדיקה ידנית.",
   "manual": [
     { "name": "monday.com",   "url": "https://monday.com/careers" },
+    { "name": "CrazyLabs (gaming)", "url": "https://www.crazylabs.com/careers/" },
     { "name": "Wix",          "url": "https://careers.wix.com/positions" },
     { "name": "Check Point",  "url": "https://careers.checkpoint.com/" },
     { "name": "Apple",        "url": "https://jobs.apple.com/en-il/search?location=israel-ISR&team=internships-STDNT-INTRN" },
