@@ -1,0 +1,39 @@
+{
+  "_comment": "Example profile: backend / full-stack developer. Copy to profile.json in the repo root and edit. See examples/README.md.",
+
+  "gpa": 85,
+  "semestersLeft": 3,
+
+  "skills": ["Python", "Java", "C#", "SQL", "Node\\.?js", "REST", "APIs?", "Git", "Linux", "Docker", "OOP", "data structures", "algorithms", "MySQL", "PostgreSQL", "MongoDB", "microservices?"],
+  "missingSkills": ["Verilog", "SystemVerilog", "UVM", "FPGA", "RTL"],
+  "learnSkills": ["Kubernetes", "AWS", "Azure", "CI/CD", "TypeScript", "Kafka", "Redis", "Go"],
+
+  "projects": [
+    { "name": "MyBackendService", "keywords": ["Python", "Java", "REST", "APIs?", "SQL", "databases?", "back[- ]?end", "server"] },
+    { "name": "MyWebApp",         "keywords": ["React", "JavaScript", "TypeScript", "web", "full[- ]?stack", "front[- ]?end"] }
+  ],
+
+  "topicTips": {
+    "פיתוח תוכנה": "Databases and OOP coursework, and the REST API in your backend project",
+    "פיתוח Frontend / Web": "Your web project, and any React or JavaScript experience",
+    "DevOps / IT / תשתיות": "Linux, Docker, and any scripting you have done",
+    "QA / אוטומציה": "Writing tests for your own projects (unit / API tests)"
+  },
+  "experienceTips": [
+    { "rx": "\\b(team|collaborat\\w*)\\b", "tip": "Mention a team project and how you split the work (Git, code reviews)" }
+  ],
+  "followUpMessage": "Hi [name], I recently applied to the [position] role and wanted to say I'm very interested. My backend projects are on my GitHub, and I'd be glad to share more. Thanks!",
+
+  "farLocations": ["haifa", "yokneam", "jerusalem", "be.?er[- ]?sheva", "חיפה", "יקנעם", "ירושלים", "באר שבע"],
+  "dislikes": [
+    { "pattern": "\\bNOC\\b|help ?desk|technical support", "penalty": -2, "reason": "Support role, not development" },
+    { "pattern": "back[- ]?end|full[- ]?stack|server", "penalty": 1, "reason": "Backend / full-stack: my main interest" }
+  ],
+  "veryCompetitive": ["Google", "Microsoft", "Amazon / AWS", "NVIDIA", "Apple", "Meta"],
+
+  "alertScore": 8,
+  "digestHour": 10,
+  "weeklyDay": "Sunday",
+  "reminderMinScore": 6,
+  "followUpDays": 12
+}

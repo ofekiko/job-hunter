@@ -8,6 +8,6 @@ $action   = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProf
 $triggers = foreach ($h in 8, 10, 12, 14, 16, 18, 20, 22) { New-ScheduledTaskTrigger -Daily -At ([datetime]::Today.AddHours($h)) }
 # WakeToRun: מעיר את המחשב ממצב שינה כדי שהמייל יגיע בזמן. StartWhenAvailable: אם המחשב היה כבוי - רץ כשהוא נדלק.
 $set      = New-ScheduledTaskSettingsSet -StartWhenAvailable -WakeToRun -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
-            -RunOnlyIfNetworkAvailable -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Minutes 30)
+            -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Minutes 30)
 Register-ScheduledTask -TaskName 'Job Hunter' -Action $action -Trigger $triggers -Settings $set -Description 'Student CS job scan: instant alerts, daily digest, weekly reminder' -Force | Out-Null
 Write-Host "Scheduled: every 2 hours 08:00-22:00 (task 'Job Hunter'). Missed runs (PC off) run when it turns on." -ForegroundColor Green

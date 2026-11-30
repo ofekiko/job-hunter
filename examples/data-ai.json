@@ -1,0 +1,39 @@
+{
+  "_comment": "Example profile: data / machine learning / algorithms. Copy to profile.json in the repo root and edit. See examples/README.md.",
+
+  "gpa": 88,
+  "semestersLeft": 3,
+
+  "skills": ["Python", "SQL", "NumPy", "Pandas", "scikit-learn", "PyTorch", "TensorFlow", "machine learning", "\\bML\\b", "statistics", "algorithms", "data structures", "linear algebra", "Git", "Linux", "Jupyter"],
+  "missingSkills": ["Verilog", "SystemVerilog", "UVM", "RTL", "embedded"],
+  "learnSkills": ["Spark", "Airflow", "AWS", "Docker", "LLMs?", "NLP", "computer vision", "Tableau", "Power ?BI"],
+
+  "projects": [
+    { "name": "MyMLProject",       "keywords": ["machine learning", "\\bML\\b", "model", "PyTorch", "TensorFlow", "classification", "deep learning"] },
+    { "name": "MyDataAnalysis",    "keywords": ["data", "analysis", "Pandas", "SQL", "visualization", "analyst"] }
+  ],
+
+  "topicTips": {
+    "דאטה / AI / אלגוריתמיקה": "Your ML project: the data, the model, and how you measured it",
+    "פיתוח תוכנה": "Algorithms and data structures coursework, and clean Python code",
+    "QA / אוטומציה": "Python scripting and data validation",
+    "DevOps / IT / תשתיות": "Data pipelines and Linux"
+  },
+  "experienceTips": [
+    { "rx": "\\b(research\\w*|paper|publication)\\b", "tip": "Mention any research or seminar project, even a small one" }
+  ],
+  "followUpMessage": "Hi [name], I recently applied to the [position] role and wanted to say I'm very interested. My data and ML projects are on my GitHub, and I'd be glad to share more. Thanks!",
+
+  "farLocations": ["haifa", "yokneam", "jerusalem", "be.?er[- ]?sheva", "חיפה", "יקנעם", "ירושלים", "באר שבע"],
+  "dislikes": [
+    { "pattern": "\\bNOC\\b|help ?desk", "penalty": -2, "reason": "Support role, not data" },
+    { "pattern": "\\bdata\\b|machine learning|\\bml\\b|\\bai\\b|algorithm|דאטה|אלגוריתם", "penalty": 1, "reason": "Data / AI: my main interest" }
+  ],
+  "veryCompetitive": ["Google", "Microsoft", "Amazon / AWS", "NVIDIA", "Apple", "Meta"],
+
+  "alertScore": 8,
+  "digestHour": 10,
+  "weeklyDay": "Sunday",
+  "reminderMinScore": 6,
+  "followUpDays": 12
+}

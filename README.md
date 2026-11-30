@@ -20,6 +20,9 @@ I built it because finding student positions meant checking dozens of sites by h
   - a weekly reminder of good jobs I haven't handled yet
   - a follow-up reminder 12 days after I mark a job as applied, with a ready LinkedIn message, plus a notice when a job I applied to is taken down
 - **Application tracker:** a local web page for marking each job (applied, interview, rejected, not interested) with notes. Statuses feed back into the reminders, and job types I keep rejecting get lower scores.
+
+  ![Application tracker (sample data)](docs/tracker-preview.png)
+
 - **Robust runs:** 30-second timeouts, retries on rate limits (HTTP 429) and server errors, a per-run log, and a scheduled task that wakes the PC from sleep.
 
 ## How it works
@@ -70,18 +73,40 @@ Useful commands:
 .\tracker.ps1              # open the application tracker in the browser
 ```
 
-## Configuration
+## Make it yours
 
-| File | What it holds |
+Everything personal lives in two JSON files, so you can adapt the tool to your own CV without touching the code.
+
+**1. Start from an example profile.** The [`examples/`](examples/) folder has ready-made profiles for backend, QA/automation, data/AI, and embedded/hardware students. Copy the closest one to `profile.json` and edit it.
+
+**2. Fill in `profile.json`:**
+
+| Field | What it does |
 |---|---|
-| `profile.json` | Your CV and preferences (git-ignored; start from `profile.example.json`) |
-| `companies.json` | The list of sources: platform type and board ID per company |
-| `schedule.ps1` | The scan schedule (every 2 hours, 08:00 to 22:00) |
+| `gpa`, `semestersLeft` | Compared with GPA and "semesters left" requirements in job descriptions |
+| `skills` | Skills from your CV (regular expressions). More matches in a job = higher score |
+| `missingSkills` | Skills that make a job a poor fit for you. Two or more matches lower the score |
+| `learnSkills` | Skills worth learning. Mentioned in the CV tips when a job asks for them |
+| `projects` | Your projects and their keywords. The tip says which project to highlight for each job |
+| `topicTips`, `experienceTips` | What to mention for each job topic, or when the description matches a pattern |
+| `followUpMessage` | The LinkedIn message in the follow-up reminder |
+| `farLocations` | Locations that lower the score (unless the job also lists a city in central Israel) |
+| `dislikes` | Title rules that change the score: a negative `penalty` lowers it, a positive one raises it |
+| `veryCompetitive` | Companies that get one point less, so realistic options rank higher |
+| `alertScore`, `digestHour`, `weeklyDay`, `reminderMinScore`, `followUpDays` | When and what to email |
 
-Adding a company that uses Greenhouse, for example, is one line in `companies.json`:
+**3. Adjust the sources in `companies.json`.** Add or remove companies freely. Adding a company that uses Greenhouse, for example, is one line:
 ```json
 { "name": "Some Company", "type": "greenhouse", "board": "somecompany" }
 ```
+The board ID is the part of the company's careers URL after `boards.greenhouse.io/` (or after `jobs.ashbyhq.com/` for `"type": "ashby"`). The `topmatch` entry is Bar-Ilan University's career board; if you study elsewhere, remove it. The `drushim` entry holds the search keywords for the Drushim job board.
+
+**4. Check the scores.** Run `.\job-hunter.ps1 -DryRun` and open `last-report.html`. Every job shows why it got its score, so you can see which rule to tune.
+
+| Other files | What they hold |
+|---|---|
+| `schedule.ps1` | The scan schedule (every 2 hours, 08:00 to 22:00) |
+| `tracker.ps1`, `tracker.html` | The local application tracker |
 
 ## Privacy
 

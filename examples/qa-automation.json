@@ -1,0 +1,39 @@
+{
+  "_comment": "Example profile: QA / test automation. Copy to profile.json in the repo root and edit. See examples/README.md.",
+
+  "gpa": 80,
+  "semestersLeft": 4,
+
+  "skills": ["Python", "Java", "JavaScript", "SQL", "Bash", "Git", "Linux", "pytest", "Selenium", "Playwright", "REST", "APIs?", "test plans?", "OOP", "scripting"],
+  "missingSkills": ["Verilog", "SystemVerilog", "UVM", "RTL", "C\\+\\+ ?17"],
+  "learnSkills": ["Jenkins", "CI/CD", "Docker", "Postman", "Cypress", "TestNG", "JUnit", "AWS"],
+
+  "projects": [
+    { "name": "MyTestFramework", "keywords": ["automation", "pytest", "Selenium", "Playwright", "test", "QA", "Python"] },
+    { "name": "MyWebApp",        "keywords": ["web", "React", "JavaScript", "REST", "APIs?"] }
+  ],
+
+  "topicTips": {
+    "QA / אוטומציה": "Your test framework project, and how you find edge cases",
+    "פיתוח תוכנה": "Writing clean, testable code; mention the tests you wrote",
+    "DevOps / IT / תשתיות": "Bash scripting, Linux, and running tests in CI",
+    "פיתוח Frontend / Web": "End-to-end UI tests (Selenium / Playwright)"
+  },
+  "experienceTips": [
+    { "rx": "\\b(detail|thorough\\w*|meticulous)\\b", "tip": "Give an example of a bug you caught that others missed" }
+  ],
+  "followUpMessage": "Hi [name], I recently applied to the [position] role and wanted to say I'm very interested. My automation projects are on my GitHub, and I'd be glad to share more. Thanks!",
+
+  "farLocations": ["haifa", "yokneam", "jerusalem", "be.?er[- ]?sheva", "חיפה", "יקנעם", "ירושלים", "באר שבע"],
+  "dislikes": [
+    { "pattern": "manual (qa|test)|בודק ידני", "penalty": -1, "reason": "Manual testing only, less automation" },
+    { "pattern": "automation|אוטומציה", "penalty": 1, "reason": "Automation: my main interest" }
+  ],
+  "veryCompetitive": ["Google", "Microsoft", "Amazon / AWS", "NVIDIA", "Apple", "Meta"],
+
+  "alertScore": 8,
+  "digestHour": 10,
+  "weeklyDay": "Sunday",
+  "reminderMinScore": 6,
+  "followUpDays": 12
+}

@@ -1,0 +1,40 @@
+{
+  "_comment": "Example profile: embedded / firmware / chip verification. Copy to profile.json in the repo root and edit. See examples/README.md. Note: the built-in topic weights favor software roles, so the 'dislikes' rules below use positive values to raise hardware and embedded roles back up.",
+
+  "gpa": 82,
+  "semestersLeft": 3,
+
+  "skills": ["C", "C\\+\\+", "Python", "Linux", "embedded", "firmware", "RTOS", "microcontrollers?", "Verilog", "SystemVerilog", "computer architecture", "operating systems", "Assembly", "Git", "Bash", "multithreading"],
+  "missingSkills": ["React", "Angular", "iOS", "Android", "Salesforce"],
+  "learnSkills": ["UVM", "FPGA", "Yocto", "device drivers?", "ARM", "TCL", "Perl"],
+
+  "projects": [
+    { "name": "MyEmbeddedProject", "keywords": ["embedded", "firmware", "C", "microcontrollers?", "RTOS", "Arduino", "STM32"] },
+    { "name": "MySystemsProject",  "keywords": ["C\\+\\+", "Linux", "multithreading", "sockets?", "kernel", "systems"] }
+  ],
+
+  "topicTips": {
+    "Embedded / Firmware": "Your embedded project, C, and the computer architecture course",
+    "חומרה / אימות שבבים": "Verilog / SystemVerilog from coursework, and computer architecture",
+    "פיתוח תוכנה": "C/C++ and systems programming (memory, threads)",
+    "QA / אוטומציה": "Python scripting for test benches or lab automation"
+  },
+  "experienceTips": [
+    { "rx": "\\b(lab|oscilloscope|hardware debug\\w*)\\b", "tip": "Mention hands-on lab work and debugging real hardware" }
+  ],
+  "followUpMessage": "Hi [name], I recently applied to the [position] role and wanted to say I'm very interested. My embedded and systems projects are on my GitHub, and I'd be glad to share more. Thanks!",
+
+  "farLocations": ["be.?er[- ]?sheva", "באר שבע"],
+  "dislikes": [
+    { "pattern": "verification|validation|\\brtl\\b|asic|\\bsoc\\b|vlsi|אימות", "penalty": 3, "reason": "Chip verification: one of my target areas" },
+    { "pattern": "embedded|firmware|kernel|driver|bsp|משובץ", "penalty": 2, "reason": "Embedded / firmware: my main interest" },
+    { "pattern": "front[- ]?end|\\bweb\\b|react", "penalty": -2, "reason": "Web development, not my direction" }
+  ],
+  "veryCompetitive": ["Google", "Microsoft", "Amazon / AWS", "NVIDIA", "Apple", "Meta"],
+
+  "alertScore": 8,
+  "digestHour": 10,
+  "weeklyDay": "Sunday",
+  "reminderMinScore": 6,
+  "followUpDays": 12
+}
