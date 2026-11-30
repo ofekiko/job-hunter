@@ -108,6 +108,29 @@ The board ID is the part of the company's careers URL after `boards.greenhouse.i
 | `schedule.ps1` | The scan schedule (every 2 hours, 08:00 to 22:00) |
 | `tracker.ps1`, `tracker.html` | The local application tracker |
 
+## Troubleshooting
+
+**The daily digest didn't arrive at 10:00.** Start by opening `runs.log`: every scan writes a start line, a done line, and every email it sent.
+
+- **No scan around 10:00 in the log:** the scheduled task didn't run. Common reasons:
+  - **The computer was off.** Missed scans run as soon as it's turned on, and the digest goes out then.
+  - **You were signed out of Windows.** The task runs only while you're signed in. A locked screen or sleep is fine, since the task wakes the computer, but a full sign-out isn't.
+  - **Sleep without wake timers.** Make sure *Allow wake timers* is on in the power plan settings (Control Panel → Power Options → Change plan settings → Change advanced power settings → Sleep).
+
+  To check the task itself, run:
+  ```powershell
+  Get-ScheduledTask -TaskName 'Job Hunter' | Get-ScheduledTaskInfo
+  ```
+  `LastRunTime` is the last time it ran, and `NumberOfMissedRuns` counts runs Windows skipped.
+- **A scan started but there's no done line:** it was stopped partway through. Run `.\job-hunter.ps1 -DryRun` in a PowerShell window to see the error.
+- **The log says the email was sent:** check your Spam folder. If the email is there, mark it "Not spam".
+
+**The digest came at 12:00 instead of 10:00.** If the 10:00 scan fails, the digest isn't marked as sent, so the next scan sends it. Look in `runs.log` for what happened at 10:00.
+
+**I set `digestHour` to 9 and it arrives at 10.** Scans run at even hours (08:00, 10:00, ...), and the digest goes out with the first scan at or after `digestHour`. To change the scan times, edit the hours in `schedule.ps1` and run it again.
+
+**I re-ran `schedule.ps1` and nothing changed.** It replaces the existing task, so that's expected. To remove the task completely, run `Unregister-ScheduledTask -TaskName 'Job Hunter'`.
+
 ## Privacy
 
 Everything personal stays on your machine and is excluded by `.gitignore`: the encrypted email password, `profile.json`, the tracker, the sent-jobs history, logs, and generated emails. The tracker server listens on `localhost` only.
